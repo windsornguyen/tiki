@@ -1,8 +1,11 @@
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
+**/.benchmarks/
 
+# Build
 build/
 dist/
 wheels/
@@ -50,6 +53,12 @@ Thumbs.db
 *.swo
 *~
 
+# Environment variables
 .env
 .env.local
 *.log
+
+# Coding agents
+**/.claude/
+**/.agent/
+**/.cursor/

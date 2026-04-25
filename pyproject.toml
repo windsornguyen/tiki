@@ -4,12 +4,13 @@ build-backend = "uv_build"
 
 [project]
 name = "tiki"
-version = "0.1.0"
-description = "A pleasant PyTorch toolkit."
+version = "0.0.1"
+description = "A pleasant toolkit for PyTorch."
 readme = "README.md"
 requires-python = ">=3.14"
+license = { file = "LICENSE" }
 authors = [{ name = "Windsor Nguyen", email = "win@dedaluslabs.ai" }]
-dependencies = []
+dependencies = ["pydantic>=2.10.0", "torch>=2.9.1"]
 
 [project.urls]
 Homepage = "https://github.com/windsornguyen/tiki"
@@ -70,42 +71,37 @@ source-exclude = [
 ]
 
 [tool.ruff]
-line-length = 120
+line-length = 119
 target-version = "py314"
-extend-exclude = [
-    "build/",
-    "dist/",
-    ".venv/",
-    "__pycache__/",
-]
+extend-exclude = ["build/", "dist/", ".venv/", "__pycache__/"]
 
 [tool.ruff.format]
 docstring-code-format = true
-docstring-code-line-length = 72
+docstring-code-line-length = 80  # Google style: 80 chars for code in docstrings
 skip-magic-trailing-comma = true
 quote-style = "double"
 indent-style = "space"
 
 [tool.ruff.lint]
 select = [
-    "E", # pycodestyle errors
-    "W", # pycodestyle warnings
-    "F", # pyflakes
-    "I",  # isort
-    "UP", # pyupgrade
-    "B",   # flake8-bugbear
-    "C4",  # flake8-comprehensions
-    "SIM", # flake8-simplify
-    "RUF", # ruff-specific rules
-    "D", # pydocstyle
-    "N", # pep8-naming
-    "ANN", # flake8-annotations
-    "TCH", # flake8-type-checking
-    "S", # bandit
-    "BLE", # flake8-blind-except
-    "TRY", # tryceratops
-    "RSE", # flake8-raise
-    "RET", # flake8-return
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "SIM",  # flake8-simplify
+    "RUF",  # ruff-specific rules
+    "D",    # pydocstyle
+    "N",    # pep8-naming
+    "ANN",  # flake8-annotations
+    "TCH",  # flake8-type-checking
+    "S",    # bandit
+    "BLE",  # flake8-blind-except
+    "TRY",  # tryceratops
+    "RSE",  # flake8-raise
+    "RET",  # flake8-return
     "PERF", # perflint
     "FLY",  # flynt
     "FURB", # refurb
@@ -129,7 +125,6 @@ select = [
     "PT",   # flake8-pytest-style
     "PTH",  # flake8-use-pathlib
     "PYI",  # flake8-pyi
-    "Q",    # flake8-quotes
     "SLF",  # flake8-self
     "SLOT", # flake8-slots
     "T20",  # flake8-print
@@ -159,6 +154,9 @@ unfixable = ["B", "TRY", "RUF"]
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 80 # Google style: 80 chars for docstrings
+
 [tool.ruff.lint.isort]
 known-first-party = ["tiki"]
 force-single-line = false
@@ -173,10 +171,6 @@ section-order = [
 split-on-trailing-comma = true
 lines-after-imports = 2
 relative-imports-order = "closest-to-furthest"
-
-[tool.ruff.lint.flake8-quotes]
-docstring-quotes = "double"
-inline-quotes = "double"
 
 [tool.ruff.lint.flake8-annotations]
 allow-star-arg-any = true
